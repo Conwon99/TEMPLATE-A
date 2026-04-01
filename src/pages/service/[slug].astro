@@ -1,0 +1,169 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Header } from "@/sections/Header";
+import { Hero } from "@/pages/service/sections/Hero";
+import { ServiceDetail } from "@/pages/service/sections/ServiceDetail";
+import { ReviewsSection } from "@/sections/ReviewsSection";
+import { ServicesSection } from "@/pages/service/sections/ServicesSection";
+import { ServiceProjectsSection } from "@/pages/service/sections/ProjectsSection";
+import { FAQ } from "@/pages/service/sections/FAQ";
+import { CTASection } from "@/sections/Footer/components/CTASection";
+import { Footer } from "@/sections/Footer";
+
+export async function getStaticPaths() {
+  return [
+    { params: { slug: "fencing" } },
+    { params: { slug: "fence-repairs" } },
+    { params: { slug: "decking" } },
+    { params: { slug: "gates" } },
+    { params: { slug: "sheds" } },
+    { params: { slug: "garden-rooms" } },
+    { params: { slug: "custom-fence-construction-irvine" } },
+    { params: { slug: "wood-fence-installation-irvine" } },
+    { params: { slug: "fence-replacement-irvine" } },
+    { params: { slug: "garden-fence-installation-irvine" } },
+    { params: { slug: "composite-fencing-installation-irvine" } },
+    { params: { slug: "chainlink-fencing-installation-irvine" } },
+    { params: { slug: "timber-decking-irvine" } },
+    // Decking sub-pages
+    { params: { slug: "composite-decking-irvine" } },
+    { params: { slug: "wooden-decking-irvine" } },
+    // Fencing sub-pages
+    { params: { slug: "wooden-fencing-irvine" } },
+    { params: { slug: "composite-fencing-irvine" } },
+    { params: { slug: "chainlink-fencing-irvine" } },
+    { params: { slug: "nylofor-fencing-irvine" } },
+    { params: { slug: "concrete-fencing-irvine" } },
+    // Additional services
+    { params: { slug: "fence-design-irvine" } },
+    { params: { slug: "privacy-fence-installation-irvine" } },
+    { params: { slug: "security-fencing-and-metal-cage-installation-irvine" } },
+    { params: { slug: "deck-construction-irvine" } },
+    { params: { slug: "patio-construction-irvine" } },
+    { params: { slug: "deck-repair-irvine" } },
+    { params: { slug: "deck-replacement-irvine" } },
+    { params: { slug: "deck-design-irvine" } },
+    { params: { slug: "patio-decks-irvine" } },
+    { params: { slug: "cabin-design-and-building-irvine" } },
+    { params: { slug: "custom-shed-design-irvine" } },
+    { params: { slug: "storage-shed-design-and-building-irvine" } },
+    { params: { slug: "landscape-installations-irvine" } },
+    { params: { slug: "outdoor-step-construction-irvine" } },
+    { params: { slug: "patio-design-irvine" } },
+    { params: { slug: "repairs-and-maintenance-irvine" } },
+  ];
+}
+
+const { slug } = Astro.params;
+
+// Generate title based on slug
+const getTitle = (slug: string | undefined) => {
+  const titleMap: Record<string, string> = {
+    "fencing": "Fence Installation Scotland | Professional Fencing Services | Scotland Fencing Group",
+    "fence-repairs": "Fence Repair Scotland | Expert Repair & Restoration | Scotland Fencing Group",
+    "decking": "Decking Installation Scotland | Professional Timber Decking | Scotland Fencing Group",
+    "gates": "Gate Installation Scotland | Garden & Security Gates | Scotland Fencing Group",
+    "sheds": "Shed Installation Scotland | Custom Shed Building | Scotland Fencing Group",
+    "garden-rooms": "Garden Rooms Scotland | Professional Installation | Scotland Fencing Group",
+    "custom-fence-construction-irvine": "Custom Fence Construction Scotland | Bespoke Fencing Solutions | Scotland Fencing Group",
+    "wood-fence-installation-irvine": "Wood Fence Installation Scotland | Professional Timber Fencing | Scotland Fencing Group",
+    "fence-replacement-irvine": "Fence Replacement Scotland | Expert Fence Replacement Services | Scotland Fencing Group",
+    "garden-fence-installation-irvine": "Garden Fence Installation Scotland | Garden Fencing Services | Scotland Fencing Group",
+    "composite-fencing-installation-irvine": "Composite Fencing Installation Scotland | Low-Maintenance Fencing | Scotland Fencing Group",
+    "chainlink-fencing-installation-irvine": "Chainlink Fencing Installation Scotland | Security Fencing | Scotland Fencing Group",
+    "timber-decking-irvine": "Timber Decking Scotland | Professional Decking Installation | Scotland Fencing Group",
+    // Decking sub-pages
+    "composite-decking-irvine": "Composite Decking Scotland | Professional Installation & Design | Scotland Fencing Group",
+    "wooden-decking-irvine": "Wooden Decking Scotland | Professional Timber Decking | Scotland Fencing Group",
+    // Fencing sub-pages
+    "wooden-fencing-irvine": "Wooden Fencing Scotland | Professional Timber Fencing | Scotland Fencing Group",
+    "composite-fencing-irvine": "Composite Fencing Scotland | Low-Maintenance Fencing | Scotland Fencing Group",
+    "chainlink-fencing-irvine": "Chainlink Fencing Scotland | Security Fencing | Scotland Fencing Group",
+    "nylofor-fencing-irvine": "Nylofor Fencing Scotland | Modern Privacy Fencing | Scotland Fencing Group",
+    "concrete-fencing-irvine": "Concrete Fencing Scotland | Durable Security Fencing | Scotland Fencing Group",
+    "fence-design-irvine": "Fence Design Scotland | Professional Design Services | Scotland Fencing Group",
+    "privacy-fence-installation-irvine": "Privacy Fence Installation Scotland | Professional Installation | Scotland Fencing Group",
+    "security-fencing-and-metal-cage-installation-irvine": "Security Fencing and Metal Cage Installation Scotland | Professional Installation | Scotland Fencing Group",
+    "deck-construction-irvine": "Deck Construction Scotland | Professional Construction | Scotland Fencing Group",
+    "patio-construction-irvine": "Patio Construction Scotland | Professional Construction | Scotland Fencing Group",
+    "deck-repair-irvine": "Deck Repair Scotland | Professional Repair Services | Scotland Fencing Group",
+    "deck-replacement-irvine": "Deck Replacement Scotland | Professional Replacement Services | Scotland Fencing Group",
+    "deck-design-irvine": "Deck Design Scotland | Professional Design Services | Scotland Fencing Group",
+    "patio-decks-irvine": "Patio Decks Scotland | Professional Installation | Scotland Fencing Group",
+    "cabin-design-and-building-irvine": "Cabin Design and Building Scotland | Professional Services | Scotland Fencing Group",
+    "custom-shed-design-irvine": "Custom Shed Design Scotland | Professional Design Services | Scotland Fencing Group",
+    "storage-shed-design-and-building-irvine": "Storage Shed Design and Building Scotland | Professional Services | Scotland Fencing Group",
+    "landscape-installations-irvine": "Landscape Installations Scotland | Professional Installation | Scotland Fencing Group",
+    "outdoor-step-construction-irvine": "Outdoor Step Construction Scotland | Professional Construction | Scotland Fencing Group",
+    "patio-design-irvine": "Patio Design Scotland | Professional Design Services | Scotland Fencing Group",
+    "repairs-and-maintenance-irvine": "Repairs and Maintenance Scotland | Professional Maintenance Services | Scotland Fencing Group",
+  };
+  return titleMap[slug || ""] || "Service - Scotland Fencing Group";
+};
+
+// Generate meta description based on slug (optimized to 120-160 characters)
+const getDescription = (slug: string | undefined) => {
+  const descriptionMap: Record<string, string> = {
+    "fencing": "Professional fence installation in Scotland & Glasgow. Expert contractors, 13+ years experience. Quality materials, free quotes, fully insured.",
+    "fence-repairs": "Expert fence repair services in Scotland. Fast, reliable repairs for all fence types. Fully qualified contractors, free quotes, 13+ years experience.",
+    "decking": "Professional decking installation in Scotland & Glasgow. High-quality timber and composite decking. Expert installation, free quotes, 13+ years experience.",
+    "gates": "Gate installation services in Scotland. Garden gates, security gates, and custom solutions. Professional installation, quality materials, free quotes.",
+    "sheds": "Custom shed building and installation in Scotland. Professional construction services. Quality materials, expert craftsmanship, free quotes available.",
+    "garden-rooms": "Garden room installation in Scotland & Glasgow. Professional construction for versatile spaces. Expert installation, free quotes, 13+ years experience.",
+    "custom-fence-construction-irvine": "Custom fence construction in Scotland. Bespoke fencing solutions tailored to your needs. Professional installation, quality materials, free quotes.",
+    "wood-fence-installation-irvine": "Wood fence installation in Scotland. Professional timber fencing services. Natural, beautiful solutions. Expert installation, free quotes.",
+    "fence-replacement-irvine": "Fence replacement services in Scotland. Complete removal and professional installation. Long-lasting solutions, expert craftsmanship, free quotes.",
+    "garden-fence-installation-irvine": "Garden fence installation in Scotland. Perfect balance of privacy, security, and visual appeal. Professional installation, quality materials.",
+    "composite-fencing-installation-irvine": "Composite fencing installation in Scotland. Low-maintenance fencing with wood-like appearance. Enhanced weather resistance, professional installation.",
+    "chainlink-fencing-installation-irvine": "Chainlink fencing installation in Scotland. Cost-effective security solutions. Excellent visibility, strong boundaries. Professional installation, free quotes.",
+    "timber-decking-irvine": "Timber decking installation in Scotland. High-quality timber decking solutions. Professional installation, expert craftsmanship, free quotes available.",
+    "wooden-fencing-irvine": "Wooden fencing installation in Scotland. Professional timber fencing with natural beauty. Customizable solutions, expert installation, free quotes.",
+    "composite-fencing-irvine": "Composite fencing in Scotland. Low-maintenance fencing combining wood appearance with weather resistance. Professional installation, free quotes.",
+    "chainlink-fencing-irvine": "Chainlink fencing in Scotland. Cost-effective security fencing with excellent visibility. Strong boundaries, professional installation, free quotes.",
+    "nylofor-fencing-irvine": "Nylofor fencing installation in Scotland. Modern privacy fencing with excellent weather resistance. Contemporary appearance, professional installation.",
+    "concrete-fencing-irvine": "Concrete fencing installation in Scotland. Maximum durability and security. Minimal maintenance, professional installation for residential and commercial.",
+    "composite-decking-irvine": "Composite decking installation in Scotland. Low-maintenance decking that maintains appearance for years. Professional installation, expert craftsmanship.",
+    "wooden-decking-irvine": "Wooden decking installation in Scotland. Premium timber decking with natural beauty. Professional installation, quality materials, free quotes.",
+    "fence-design-irvine": "Fence design services in Scotland. Professional design consultation for custom fencing solutions. Expert planning, quality materials, free quotes.",
+    "privacy-fence-installation-irvine": "Privacy fence installation in Scotland. Professional privacy fencing solutions. Quality materials, expert installation, free quotes.",
+    "security-fencing-and-metal-cage-installation-irvine": "Security fencing and metal cage installation in Scotland. Maximum security solutions for commercial and industrial properties. Professional installation, free quotes.",
+    "deck-construction-irvine": "Deck construction in Scotland. Professional deck building from scratch. Quality materials, expert craftsmanship, free quotes available.",
+    "patio-construction-irvine": "Patio construction in Scotland. Professional patio building services. Quality materials, proper base preparation, free quotes.",
+    "deck-repair-irvine": "Deck repair services in Scotland. Professional repair for damaged decks. Fast, reliable service, free quotes, 13+ years experience.",
+    "deck-replacement-irvine": "Deck replacement in Scotland. Complete deck removal and installation. Quality materials, expert installation, free quotes.",
+    "deck-design-irvine": "Deck design services in Scotland. Professional deck design consultation. Custom solutions, expert planning, free quotes.",
+    "patio-decks-irvine": "Patio deck installation in Scotland. Decks that integrate with your patio area. Professional installation, quality materials, free quotes.",
+    "cabin-design-and-building-irvine": "Cabin design and building in Scotland. Custom cabin construction for various uses. Professional design and building, free quotes.",
+    "custom-shed-design-irvine": "Custom shed design in Scotland. Professional shed design services. Tailored solutions, expert planning, free quotes.",
+    "storage-shed-design-and-building-irvine": "Storage shed design and building in Scotland. Professional storage solutions. Custom design and construction, free quotes.",
+    "landscape-installations-irvine": "Landscape installations in Scotland. Professional hard landscaping services. Paths, steps, planting areas, free quotes.",
+    "outdoor-step-construction-irvine": "Outdoor step construction in Scotland. Professional step building services. Safe, durable construction, free quotes.",
+    "patio-design-irvine": "Patio design services in Scotland. Professional patio design consultation. Custom solutions, expert planning, free quotes.",
+    "repairs-and-maintenance-irvine": "Repairs and maintenance services in Scotland. Professional maintenance for outdoor structures. Regular upkeep, free quotes.",
+  };
+  return descriptionMap[slug || ""] || "Professional fencing and decking services in Scotland. Expert installation, quality materials, free quotes, 13+ years experience.";
+};
+
+const pageTitle = getTitle(slug);
+const pageDescription = getDescription(slug);
+const canonicalUrl = `https://www.Scotlandfencinggroup.com/service/${slug}`;
+
+// Determine if we should show projects section and which category
+const showProjects = slug === "fencing" || slug === "fence-repairs" || slug === "decking";
+const projectCategory: "fencing" | "decking" = slug === "decking" ? "decking" : "fencing";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonical={canonicalUrl}>
+    <div class="text-neutral-600 text-lg not-italic normal-nums font-medium accent-auto bg-[#323232] box-border caret-transparent block tracking-[normal] leading-[27px] list-outside list-disc min-h-full pointer-events-auto text-start indent-[0px] normal-case visible border-separate font-manrope">
+      <Header client:load />
+      <Hero slug={slug} client:only="react" />
+      <ServiceDetail slug={slug} client:only="react" />
+      {showProjects && <ServiceProjectsSection category={projectCategory} limit={3} client:only="react" />}
+      <ReviewsSection client:load />
+      <ServicesSection slug={slug} client:only="react" />
+      <FAQ slug={slug} client:only="react" />
+      <CTASection client:load />
+      <Footer client:load />
+    </div>
+</BaseLayout>
+

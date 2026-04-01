@@ -1,0 +1,264 @@
+---
+import '../styles/global.css';
+import { MobileStickyContact } from '@/components/MobileStickyContact';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  keywords?: string;
+  ogImage?: string;
+}
+
+const { title, description, canonical, keywords, ogImage } = Astro.props;
+
+// Canonical phone number for SEO and structured data
+const CANONICAL_PHONE = "+44 7546 428110";
+const CANONICAL_PHONE_TEL = "+447546428110";
+
+// Default meta description (optimized to 120-160 characters)
+const defaultDescription = "Elite Electrical provides trusted domestic and commercial electrical services across Ayrshire, Glasgow, and surrounding areas. Rewires, consumer units, fault finding, lighting, EV chargers, and more.";
+
+// Default keywords
+const defaultKeywords = "electrician ayrshire, electrician glasgow, elite electrical, domestic electrician, commercial electrician, rewires, consumer unit upgrades, fault finding, lighting installation, ev charger installation";
+
+// Generate canonical URL
+const siteUrl = "https://www.arroofingandroughcasting.co.uk";
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const defaultOgImage = ogImage || `${siteUrl}/logo_elite_electrical.png`;
+const logoUrl = `${siteUrl}/logo_elite_electrical.png`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description || defaultDescription} />
+    <meta name="keywords" content={keywords || defaultKeywords} />
+    <meta name="author" content="Elite Electrical" />
+    <meta name="language" content="English" />
+    <meta name="geo.region" content="GB-SCT" />
+    <meta name="geo.placename" content="Prestwick, Ayrshire" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalUrl} />
+    
+    <!-- Hreflang for UK targeting -->
+    <link rel="alternate" hreflang="en-gb" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description || defaultDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={defaultOgImage} />
+    <meta property="og:site_name" content="Elite Electrical" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description || defaultDescription} />
+    <meta name="twitter:image" content={defaultOgImage} />
+    
+    <link rel="icon" type="image/png" href="/logo_elite_electrical.png" />
+    <link rel="apple-touch-icon" href="/logo_elite_electrical.png" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VV87ESBXDF"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VV87ESBXDF');
+    </script>
+    <!-- Google Ads tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17859182544"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17859182544');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": ["Electrician", "ProfessionalService", "LocalBusiness"],
+      "name": "Elite Electrical",
+      "description": "Trusted domestic and commercial electricians serving Ayrshire, Glasgow, and surrounding areas. Rewires, consumer units, fault finding, lighting, EV chargers, and electrical safety checks.",
+      "telephone": CANONICAL_PHONE_TEL,
+      "email": "craig@elite-electrical.co",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Marina Road",
+        "addressLocality": "Prestwick",
+        "addressRegion": "Ayrshire",
+        "postalCode": "KA9 1QZ",
+        "addressCountry": "GB"
+      },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Ayrshire" },
+        { "@type": "City", "name": "Glasgow" },
+        { "@type": "Place", "name": "Greater Glasgow" }
+      ],
+      "serviceType": [
+        "Domestic electrical work",
+        "Commercial electrical work",
+        "Full rewires",
+        "Partial rewires",
+        "Consumer unit upgrades",
+        "Fuse board upgrades",
+        "Fault finding",
+        "Lighting installations",
+        "Sockets and switches",
+        "EV charge point installation",
+        "EICRs",
+        "Electrical safety certification",
+        "Emergency electrician call-outs"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Elite Electrical Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Domestic and commercial electrical work",
+              "description": "Reliable electrical services for homes and businesses across Ayrshire and Glasgow."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Full and partial rewires",
+              "description": "Professional rewiring work completed safely, efficiently, and to a high standard."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Consumer unit upgrades",
+              "description": "Modern consumer unit and fuse board upgrades for safer, more reliable electrics."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fault finding and repairs",
+              "description": "Fast diagnosis and repair of electrical issues in homes and commercial properties."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Lighting and power upgrades",
+              "description": "Indoor and outdoor lighting, sockets, switches, and power upgrades."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "EV chargers and safety certification",
+              "description": "EV charge point installation, EICRs, and electrical safety certification."
+            }
+          }
+        ]
+      },
+      "url": Astro.url.origin,
+      "priceRange": "$$",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "24",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Azlan Morrison"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Would highly recommend Craig at Elite Electrical. We got a full rewire and were really happy with how everything looked."
+        }
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      "foundingDate": "",
+      "numberOfEmployees": {
+        "@type": "QuantitativeValue",
+        "value": "1-5"
+      },
+      "logo": logoUrl,
+      "image": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": logoUrl,
+          "description": "Elite Electrical Logo"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": `${siteUrl}/gal_elite_electrical_01.jpg`,
+          "description": "Elite Electrical gallery image one"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": `${siteUrl}/gal_elite_electrical_02.jpg`,
+          "description": "Elite Electrical gallery image two"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": `${siteUrl}/gal_elite_electrical_03.jpg`,
+          "description": "Elite Electrical gallery image three"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": `${siteUrl}/gal_elite_electrical_04.jpg`,
+          "description": "Elite Electrical gallery image four"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": `${siteUrl}/gal_elite_electrical_05.jpg`,
+          "description": "Elite Electrical gallery image five"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": `${siteUrl}/gal_elite_electrical_06.jpg`,
+          "description": "Elite Electrical gallery image six"
+        }
+      ]
+    })} />
+  </head>
+  <body>
+    <slot />
+    <MobileStickyContact client:load />
+  </body>
+</html>
+
