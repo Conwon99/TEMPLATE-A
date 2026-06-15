@@ -2,16 +2,18 @@ import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 
 const SERVICE_AREA_POLYGON: [number, number][] = [
-  [55.32, -5.02],
-  [55.32, -4.12],
-  [56.02, -4.12],
-  [56.02, -4.58],
-  [55.82, -4.98],
-  [55.32, -5.02],
+  [56.18, -4.62],
+  [56.18, -3.70],
+  [56.24, -2.86],
+  [56.58, -2.72],
+  [56.82, -3.10],
+  [56.86, -3.78],
+  [56.62, -4.32],
+  [56.18, -4.62],
 ];
 
-const MAP_CENTER: [number, number] = [55.77, -4.46];
-const MAP_ZOOM = 9;
+const MAP_CENTER: [number, number] = [56.49, -3.52];
+const MAP_ZOOM = 8;
 
 export function ServiceAreaMap() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,7 +64,7 @@ export function ServiceAreaMap() {
       <div
         ref={containerRef}
         className="w-full h-full min-h-[280px] lg:min-h-[320px] rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-100 [&_.leaflet-control]:!z-[100] [&_.leaflet-pane]:!z-[1]"
-        aria-label="Map showing service areas covered by Elite Electrical across Ayrshire and Greater Glasgow"
+        aria-label="Map showing service areas covered by Cutting Edge across Perth, Dundee and Perthshire"
       />
     </div>
   );

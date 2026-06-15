@@ -36,6 +36,17 @@ export const NavbarContent = () => {
               />
             </a>
           </div>
+          <div className="md:hidden">
+            <PhoneLink
+              iconSrc="https://c.animaapp.com/mhooxuovKXaEfR/assets/670f86de88858acaf330ddd9_phone.svg"
+              iconAlt="Call Cutting Edge"
+              showIcon={true}
+              trackingLocation="nav-mobile"
+              customLabel="Call Cutting Edge"
+              className="text-white items-center bg-[#15803d] box-border caret-transparent flex justify-center min-h-[44px] min-w-[44px] p-3 rounded-full hover:bg-[#16a34a] transition-colors duration-300"
+              displayClassName="sr-only"
+            />
+          </div>
           <button
             aria-label={isMobileMenuOpen ? "close menu" : "open menu"}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

@@ -1,16 +1,16 @@
 export const RatingDisplay = () => {
   return (
-    <div className="text-gray-900 items-start box-border caret-transparent gap-x-2.5 flex flex-col justify-start gap-y-2.5 mb-5 md:items-center md:gap-x-[30px] md:flex-row md:gap-y-[30px] md:mb-[50px]">
-      <div className="box-border caret-transparent flex items-center gap-x-3 md:gap-x-4">
+    <div className="text-gray-900 items-center box-border caret-transparent gap-x-2 flex flex-col justify-start gap-y-2 mb-2 md:items-center md:gap-x-[30px] md:flex-row md:gap-y-[30px] md:mb-[50px]">
+      <div className="box-border caret-transparent flex items-center justify-center gap-x-2.5 md:justify-start md:gap-x-4">
         <a
-          href="https://www.facebook.com/elite.electrical.ayr/"
+          href="https://www.facebook.com/cuttingedgeperth/"
           target="_blank"
           rel="noopener noreferrer"
           className="box-border caret-transparent hover:opacity-80"
           aria-label="Facebook Reviews"
         >
           <svg
-            className="box-border caret-transparent h-10 w-10 md:h-12 md:w-12 text-blue-600"
+            className="box-border caret-transparent h-8 w-8 md:h-12 md:w-12 text-blue-600"
             fill="currentColor"
             viewBox="0 0 24 24"
           >
@@ -18,14 +18,14 @@ export const RatingDisplay = () => {
           </svg>
         </a>
         <a
-          href="https://www.google.com/maps/search/?api=1&query=Elite+Electrical+Prestwick+KA9+1QZ"
+          href="https://www.google.com/maps/search/?api=1&query=Cutting+Edge+Fencing+Tree+Care+Landscaping+Perth+Dundee"
           target="_blank"
           rel="noopener noreferrer"
           className="box-border caret-transparent hover:opacity-80"
           aria-label="Google Business Profile"
         >
           <svg
-            className="box-border caret-transparent h-10 w-10 md:h-12 md:w-12"
+            className="box-border caret-transparent h-8 w-8 md:h-12 md:w-12"
             viewBox="0 0 24 24"
             fill="currentColor"
           >
@@ -36,13 +36,13 @@ export const RatingDisplay = () => {
           </svg>
         </a>
       </div>
-      <div className="box-border caret-transparent">
-        <div className="text-white box-border caret-transparent">5/5 ratings</div>
-        <div className="box-border caret-transparent flex items-center gap-x-1 mt-2.5">
+      <div className="box-border caret-transparent text-center md:text-left">
+        <div className="text-white text-sm md:text-base leading-5 box-border caret-transparent">From 21 reviews</div>
+        <div className="box-border caret-transparent flex items-center justify-center md:justify-start gap-x-1 mt-1.5">
           {[...Array(5)].map((_, i) => (
             <svg
               key={i}
-              className="box-border caret-transparent h-5 w-5 text-[#16a34a]"
+              className="box-border caret-transparent h-4 w-4 md:h-5 md:w-5 text-[#16a34a]"
               fill="currentColor"
               viewBox="0 0 20 20"
             >

@@ -11,22 +11,13 @@ interface Props {
 }
 
 const { title, description, canonical, keywords, ogImage } = Astro.props;
-
-// Canonical phone number for SEO and structured data
-const CANONICAL_PHONE = "+44 7546 428110";
-const CANONICAL_PHONE_TEL = "+447546428110";
-
-// Default meta description (optimized to 120-160 characters)
-const defaultDescription = "Elite Electrical provides trusted domestic and commercial electrical services across Ayrshire, Glasgow, and surrounding areas. Rewires, consumer units, fault finding, lighting, EV chargers, and more.";
-
-// Default keywords
-const defaultKeywords = "electrician ayrshire, electrician glasgow, elite electrical, domestic electrician, commercial electrician, rewires, consumer unit upgrades, fault finding, lighting installation, ev charger installation";
-
-// Generate canonical URL
-const siteUrl = "https://www.arroofingandroughcasting.co.uk";
+const CANONICAL_PHONE_TEL = "+447895985606";
+const defaultDescription = "Cutting Edge provides fencing, tree care, landscaping, garden tidy-ups and roof cleaning across Perth, Dundee, Perthshire and surrounding areas.";
+const defaultKeywords = "fencing Perth, fencing Dundee, tree care Perth, landscaping Dundee, hedge removal, garden tidy ups, roof cleaning Perth, de mossing Dundee, Cutting Edge Perth";
+const siteUrl = "https://www.cuttingedgeperth.co.uk";
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
-const defaultOgImage = ogImage || `${siteUrl}/logo_elite_electrical.png`;
-const logoUrl = `${siteUrl}/logo_elite_electrical.png`;
+const defaultOgImage = ogImage || `${siteUrl}/hero_cutting_edge.jpg`;
+const logoUrl = `${siteUrl}/logo_cutting_edge.png`;
 ---
 
 <!doctype html>
@@ -37,10 +28,10 @@ const logoUrl = `${siteUrl}/logo_elite_electrical.png`;
     <title>{title}</title>
     <meta name="description" content={description || defaultDescription} />
     <meta name="keywords" content={keywords || defaultKeywords} />
-    <meta name="author" content="Elite Electrical" />
+    <meta name="author" content="Cutting Edge" />
     <meta name="language" content="English" />
     <meta name="geo.region" content="GB-SCT" />
-    <meta name="geo.placename" content="Prestwick, Ayrshire" />
+    <meta name="geo.placename" content="Perth and Dundee" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     
     <!-- Canonical URL -->
@@ -57,7 +48,7 @@ const logoUrl = `${siteUrl}/logo_elite_electrical.png`;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={defaultOgImage} />
-    <meta property="og:site_name" content="Elite Electrical" />
+    <meta property="og:site_name" content="Cutting Edge" />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -65,8 +56,8 @@ const logoUrl = `${siteUrl}/logo_elite_electrical.png`;
     <meta name="twitter:description" content={description || defaultDescription} />
     <meta name="twitter:image" content={defaultOgImage} />
     
-    <link rel="icon" type="image/png" href="/logo_elite_electrical.png" />
-    <link rel="apple-touch-icon" href="/logo_elite_electrical.png" />
+    <link rel="icon" type="image/png" href="/logo_cutting_edge.png" />
+    <link rel="apple-touch-icon" href="/logo_cutting_edge.png" />
     <meta name="generator" content={Astro.generator} />
     
     <!-- Google tag (gtag.js) -->
@@ -87,172 +78,67 @@ const logoUrl = `${siteUrl}/logo_elite_electrical.png`;
     </script>
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": ["Electrician", "ProfessionalService", "LocalBusiness"],
-      "name": "Elite Electrical",
-      "description": "Trusted domestic and commercial electricians serving Ayrshire, Glasgow, and surrounding areas. Rewires, consumer units, fault finding, lighting, EV chargers, and electrical safety checks.",
+      "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
+      "name": "Cutting Edge Fencing - Tree Care & Landscaping Specialists",
+      "description": "Fencing, tree care, landscaping, garden tidy-ups, roof cleaning, de-mossing and gutter clearing across Perth, Dundee, Perthshire and surrounding areas.",
       "telephone": CANONICAL_PHONE_TEL,
-      "email": "craig@elite-electrical.co",
+      "email": "cuttingedge.services@outlook.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Marina Road",
-        "addressLocality": "Prestwick",
-        "addressRegion": "Ayrshire",
-        "postalCode": "KA9 1QZ",
+        "addressLocality": "Perth & Dundee",
+        "addressRegion": "Perthshire",
         "addressCountry": "GB"
       },
       "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Ayrshire" },
-        { "@type": "City", "name": "Glasgow" },
-        { "@type": "Place", "name": "Greater Glasgow" }
+        { "@type": "City", "name": "Perth" },
+        { "@type": "City", "name": "Dundee" },
+        { "@type": "AdministrativeArea", "name": "Perthshire" },
+        { "@type": "Place", "name": "Tayport" },
+        { "@type": "Place", "name": "Monifieth" },
+        { "@type": "Place", "name": "Monikie" }
       ],
       "serviceType": [
-        "Domestic electrical work",
-        "Commercial electrical work",
-        "Full rewires",
-        "Partial rewires",
-        "Consumer unit upgrades",
-        "Fuse board upgrades",
-        "Fault finding",
-        "Lighting installations",
-        "Sockets and switches",
-        "EV charge point installation",
-        "EICRs",
-        "Electrical safety certification",
-        "Emergency electrician call-outs"
+        "Fencing installation and replacement",
+        "Wooden fencing",
+        "Fence repairs",
+        "Fence panel replacement",
+        "Old fence removal and disposal",
+        "Tree care and hedge removal",
+        "Garden clearances and tidy-ups",
+        "Landscaping",
+        "Turfing",
+        "Patios",
+        "Gravel areas",
+        "Roof cleaning",
+        "De-mossing",
+        "Gutter clearing",
+        "Roof treatments"
       ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Elite Electrical Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Domestic and commercial electrical work",
-              "description": "Reliable electrical services for homes and businesses across Ayrshire and Glasgow."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Full and partial rewires",
-              "description": "Professional rewiring work completed safely, efficiently, and to a high standard."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Consumer unit upgrades",
-              "description": "Modern consumer unit and fuse board upgrades for safer, more reliable electrics."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Fault finding and repairs",
-              "description": "Fast diagnosis and repair of electrical issues in homes and commercial properties."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Lighting and power upgrades",
-              "description": "Indoor and outdoor lighting, sockets, switches, and power upgrades."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "EV chargers and safety certification",
-              "description": "EV charge point installation, EICRs, and electrical safety certification."
-            }
-          }
-        ]
-      },
       "url": Astro.url.origin,
-      "priceRange": "$$",
+      "sameAs": ["https://www.facebook.com/cuttingedgeperth/"],
+      "priceRange": "$$$",
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "24",
+        "ratingValue": "5",
+        "reviewCount": "21",
         "bestRating": "5",
         "worstRating": "1"
       },
       "review": [
         {
           "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "Azlan Morrison"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "reviewBody": "Would highly recommend Craig at Elite Electrical. We got a full rewire and were really happy with how everything looked."
+          "author": { "@type": "Person", "name": "Catherine Wilkie" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "reviewBody": "Wonderful service from Brad. Reliable and very efficient and leaves the place immaculate."
         }
       ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ],
-        "opens": "08:00",
-        "closes": "17:00"
-      },
-      "foundingDate": "",
-      "numberOfEmployees": {
-        "@type": "QuantitativeValue",
-        "value": "1-5"
-      },
       "logo": logoUrl,
       "image": [
-        {
-          "@type": "ImageObject",
-          "contentUrl": logoUrl,
-          "description": "Elite Electrical Logo"
-        },
-        {
-          "@type": "ImageObject",
-          "contentUrl": `${siteUrl}/gal_elite_electrical_01.jpg`,
-          "description": "Elite Electrical gallery image one"
-        },
-        {
-          "@type": "ImageObject",
-          "contentUrl": `${siteUrl}/gal_elite_electrical_02.jpg`,
-          "description": "Elite Electrical gallery image two"
-        },
-        {
-          "@type": "ImageObject",
-          "contentUrl": `${siteUrl}/gal_elite_electrical_03.jpg`,
-          "description": "Elite Electrical gallery image three"
-        },
-        {
-          "@type": "ImageObject",
-          "contentUrl": `${siteUrl}/gal_elite_electrical_04.jpg`,
-          "description": "Elite Electrical gallery image four"
-        },
-        {
-          "@type": "ImageObject",
-          "contentUrl": `${siteUrl}/gal_elite_electrical_05.jpg`,
-          "description": "Elite Electrical gallery image five"
-        },
-        {
-          "@type": "ImageObject",
-          "contentUrl": `${siteUrl}/gal_elite_electrical_06.jpg`,
-          "description": "Elite Electrical gallery image six"
-        }
+        { "@type": "ImageObject", "contentUrl": logoUrl, "description": "Cutting Edge logo" },
+        { "@type": "ImageObject", "contentUrl": `${siteUrl}/hero_cutting_edge.jpg`, "description": "Cutting Edge fencing and landscaping work" },
+        { "@type": "ImageObject", "contentUrl": `${siteUrl}/gal_cutting_edge_01.jpg`, "description": "Cutting Edge gallery image one" },
+        { "@type": "ImageObject", "contentUrl": `${siteUrl}/gal_cutting_edge_02.jpg`, "description": "Cutting Edge gallery image two" },
+        { "@type": "ImageObject", "contentUrl": `${siteUrl}/gal_cutting_edge_03.jpg`, "description": "Cutting Edge gallery image three" }
       ]
     })} />
   </head>
@@ -261,4 +147,5 @@ const logoUrl = `${siteUrl}/logo_elite_electrical.png`;
     <MobileStickyContact client:load />
   </body>
 </html>
+
 

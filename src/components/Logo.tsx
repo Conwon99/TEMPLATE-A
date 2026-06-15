@@ -4,11 +4,11 @@ export const Logo = () => {
       <a
         href="/"
         aria-label="home"
-        className="relative text-gray-900 box-border caret-transparent block h-16 max-h-16 overflow-visible md:h-20 md:max-h-20 lg:h-24 lg:max-h-24"
+        className="relative box-border caret-transparent block h-16 max-h-16 overflow-visible md:h-20 md:max-h-20 lg:h-24 lg:max-h-24"
       >
         <img
-          src="/logo_elite_electrical.png"
-          alt="Elite Electrical Logo"
+          src="/logo_cutting_edge.png"
+          alt="Cutting Edge Logo"
           className="box-border caret-transparent inline-block h-full max-w-full object-contain origin-left"
         />
       </a>

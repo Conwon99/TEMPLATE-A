@@ -10,13 +10,13 @@ export const CTASection = () => {
             Get a free quote today
           </h2>
           <p className="text-gray-200 box-border caret-transparent max-w-md mb-2.5">
-            Get your free quote today for rewires, consumer unit upgrades, lighting, fault finding, EV chargers, or general electrical work. Reliable domestic and commercial electricians serving Ayrshire and Glasgow. Contact Craig for expert advice.
+            Get your free quote today for fencing, tree care, hedge removal, landscaping, garden tidy-ups, roof cleaning, de-mossing or gutter clearing across Perth and Dundee.
           </p>
           <div className="flex flex-col items-center gap-4 w-full max-w-2xl">
             <a href="/contact"
               className="text-white text-xl font-bold bg-[#15803d] box-border caret-transparent inline-flex items-center justify-center gap-x-4 leading-[28px] text-center border border-[#15803d] px-8 py-4 rounded-[50px] border-solid md:text-2xl md:leading-[36px] md:px-12 md:py-6 hover:bg-[#16a34a] hover:decoration-transparent transition-colors duration-300 min-h-[64px] md:min-h-[80px] w-full"
             >
-              Request a free quote
+              Get a Free Quote
             </a>
             <PhoneLink
               variant="default"

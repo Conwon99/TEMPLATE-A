@@ -1,28 +1,28 @@
 export const ProjectsSection = () => {
   const images = [
     {
-      src: "/gal_elite_electrical_01.jpg",
-      alt: "Elite Electrical project gallery image one",
+      src: "/gal_cutting_edge_01.jpg",
+      alt: "Cutting Edge fencing and landscaping project image one",
     },
     {
-      src: "/gal_elite_electrical_02.jpg",
-      alt: "Elite Electrical project gallery image two",
+      src: "/gal_cutting_edge_02.jpg",
+      alt: "Cutting Edge fencing and landscaping project image two",
     },
     {
-      src: "/gal_elite_electrical_03.jpg",
-      alt: "Elite Electrical project gallery image three",
+      src: "/gal_cutting_edge_03.jpg",
+      alt: "Cutting Edge fencing and landscaping project image three",
     },
     {
-      src: "/gal_elite_electrical_04.jpg",
-      alt: "Elite Electrical project gallery image four",
+      src: "/gal_cutting_edge_04.jpg",
+      alt: "Cutting Edge fencing and landscaping project image four",
     },
     {
-      src: "/gal_elite_electrical_05.jpg",
-      alt: "Elite Electrical project gallery image five",
+      src: "/gal_cutting_edge_05.jpg",
+      alt: "Cutting Edge fencing and landscaping project image five",
     },
     {
-      src: "/gal_elite_electrical_06.jpg",
-      alt: "Elite Electrical project gallery image six",
+      src: "/gal_cutting_edge_06.jpg",
+      alt: "Cutting Edge fencing and landscaping project image six",
     },
   ];
 
@@ -37,7 +37,7 @@ export const ProjectsSection = () => {
           </div>
           <div className="box-border max-w-[760px] text-center mx-auto">
             <h2 className="text-white text-3xl font-bold tracking-[-0.52px] leading-[35px] md:text-[52px] md:leading-[62px] uppercase">
-              See Our Electrical Work
+              See Our Outdoor Work
             </h2>
           </div>
         </div>
@@ -65,10 +65,10 @@ export const ProjectsSection = () => {
         </div>
         <div className="box-border mt-8 text-center">
           <a
-            href="/projects/"
+            href="/contact"
             className="inline-flex items-center justify-center text-white bg-[#16a34a] border border-transparent px-6 py-4 rounded-[100px] hover:bg-white hover:text-black hover:border-[#16a34a] transition"
           >
-            View Full Project Gallery
+            Get a Free Quote
           </a>
         </div>
       </div>

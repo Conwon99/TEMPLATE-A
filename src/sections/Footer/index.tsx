@@ -1,7 +1,5 @@
 import { PhoneLink } from "@/components/PhoneLink";
 import { HomepageContentSection } from "@/sections/HomepageContentSection";
-import { ServiceAreasSection } from "@/sections/ServiceAreasSection";
-
 export const Footer = () => {
   return (
     <section className="text-white bg-[#323232] box-border caret-transparent pt-[60px] pb-7 md:pt-[100px] md:pb-10">
@@ -9,10 +7,10 @@ export const Footer = () => {
         <div className="box-border caret-transparent gap-x-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 md:gap-x-8 md:gap-y-8">
           <div className="box-border caret-transparent flex flex-col gap-y-4">
             <div className="text-white text-lg font-semibold box-border caret-transparent mb-2">
-              Elite Electrical
+              Cutting Edge
             </div>
             <p className="text-white/80 text-sm box-border caret-transparent max-w-xs leading-relaxed">
-              Trusted domestic and commercial electricians serving Ayrshire, Glasgow, and surrounding areas. Rewires, consumer unit upgrades, fault finding, lighting, EV chargers, and reliable electrical support.
+              Fencing, tree care and landscaping specialists serving Perth, Dundee, Perthshire and surrounding areas. Trees, fences, gardens and outdoor spaces handled.
             </p>
             <div className="box-border caret-transparent flex flex-col gap-3 mt-2">
               <div className="text-white text-sm font-semibold box-border caret-transparent">
@@ -20,7 +18,7 @@ export const Footer = () => {
               </div>
               <div className="box-border caret-transparent flex gap-4 flex-wrap">
                 <a
-                  href="https://www.facebook.com/elite.electrical.ayr/"
+                  href="https://www.facebook.com/cuttingedgeperth/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="items-center bg-white box-border caret-transparent flex h-10 justify-center max-w-full underline w-10 rounded-[50%] hover:bg-[#15803d] hover:decoration-transparent transition-colors duration-300"
@@ -33,7 +31,7 @@ export const Footer = () => {
                   />
                 </a>
                 <a
-                  href="https://www.facebook.com/elite.electrical.ayr/"
+                  href="https://www.facebook.com/cuttingedgeperth/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="items-center bg-white box-border caret-transparent flex h-10 justify-center max-w-full underline w-10 rounded-[50%] hover:bg-[#15803d] hover:decoration-transparent transition-colors duration-300"
@@ -55,15 +53,6 @@ export const Footer = () => {
             <a href="/" className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300">
               Home
             </a>
-            <a href="/about" className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300">
-              About
-            </a>
-            <a href="/services" className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300">
-              Services
-            </a>
-            <a href="/projects" className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300">
-              Projects
-            </a>
             <a href="/contact" className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300">
               Contact
             </a>
@@ -77,8 +66,8 @@ export const Footer = () => {
               showIcon={false}
               className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300"
             />
-            <a href="mailto:craig@elite-electrical.co" className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300">
-              craig@elite-electrical.co
+            <a href="mailto:cuttingedge.services@outlook.com" className="text-white/80 text-sm box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent transition-colors duration-300">
+              cuttingedge.services@outlook.com
             </a>
 
           </div>
@@ -111,20 +100,20 @@ export const Footer = () => {
             </div>
             <div className="box-border caret-transparent w-full h-48 rounded-lg overflow-hidden">
               <iframe
-                src="https://www.google.com/maps?q=Marina+Road+Prestwick+KA9+1QZ&output=embed"
+                src="https://www.google.com/maps?q=Perth+Dundee+Perthshire+Scotland&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Elite Electrical - Google Business Profile"
+                title="Cutting Edge - Google Business Profile"
                 className="box-border caret-transparent w-full h-full"
               ></iframe>
             </div>
             <div className="box-border caret-transparent flex flex-col gap-2 mt-2">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Marina+Road+Prestwick+KA9+1QZ"
+                href="https://www.google.com/maps/search/?api=1&query=Perth+Dundee+Perthshire+Scotland"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/80 text-xs box-border caret-transparent hover:text-[#16a34a] hover:decoration-transparent underline transition-colors duration-300"
@@ -133,7 +122,7 @@ export const Footer = () => {
               </a>
             </div>
             <p className="text-white/80 text-sm box-border caret-transparent mt-1">
-              Serving Ayrshire & Greater Glasgow
+              Serving Perth, Dundee & Perthshire
             </p>
           </div>
         </div>
@@ -141,12 +130,11 @@ export const Footer = () => {
         {/* Dropdown Sections */}
         <div className="box-border caret-transparent mt-10 pt-10 border-t border-white/20">
           <HomepageContentSection />
-          <ServiceAreasSection />
         </div>
         
         <div className="box-border caret-transparent border-t border-white/20 mt-10 pt-6 text-center">
           <p className="text-white/60 text-sm box-border caret-transparent">
-            © {new Date().getFullYear()} Elite Electrical. All rights reserved.
+            © {new Date().getFullYear()} Cutting Edge. All rights reserved.
           </p>
         </div>
       </div>

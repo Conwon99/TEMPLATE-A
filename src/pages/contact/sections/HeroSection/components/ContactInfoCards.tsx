@@ -6,27 +6,27 @@ export const ContactInfoCards = () => {
       <ContactCard
         variant="bg-[#15803d]"
         iconSrc="https://c.animaapp.com/mhqqiiyn5JzZir/assets/67a43fa6cdc6190922f4a6ed_location-dark.svg"
-        iconAlt="Location icon - AR Roofing and Roughcasting service area"
+        iconAlt="Location icon - Cutting Edge service area"
         title="Service Area"
         titleClassName="text-white text-xl font-bold box-border caret-transparent leading-6 mb-2.5 md:text-2xl md:leading-[28.8px]"
-        content="Serving Scotland"
+        content="Perth & Dundee, Perthshire and surrounding areas"
         contentClassName="text-white box-border caret-transparent"
       />
       <ContactCard
         variant="bg-[#15803d]"
         iconSrc="https://c.animaapp.com/mhqqiiyn5JzZir/assets/67108bda6761bcf051e210eb_envelope.svg"
-        iconAlt="Email icon - Contact AR Roofing and Roughcasting"
+        iconAlt="Email icon - Contact Cutting Edge"
         title="Email support"
         titleClassName="text-white text-xl font-bold box-border caret-transparent leading-6 mb-2.5 md:text-2xl md:leading-[28.8px]"
-        content="arrofingandroughcast@gmail.com"
+        content="cuttingedge.services@outlook.com"
         contentClassName="text-white box-border caret-transparent block underline hover:text-[#16a34a] hover:decoration-transparent hover:border-[#16a34a]"
         isLink={true}
-        linkHref="mailto:arrofingandroughcast@gmail.com"
+        linkHref="mailto:cuttingedge.services@outlook.com"
       />
       <ContactCard
         variant="bg-[#15803d]"
         iconSrc="https://c.animaapp.com/mhqqiiyn5JzZir/assets/67a4386d06c59bfc5ccc1f63_phone-dark.svg"
-        iconAlt="Phone icon - Call AR Roofing and Roughcasting"
+        iconAlt="Phone icon - Call Cutting Edge"
         title="Talk to us directly"
         titleClassName="text-white text-xl font-bold box-border caret-transparent leading-6 mb-2.5 md:text-2xl md:leading-[28.8px]"
         isPhone={true}

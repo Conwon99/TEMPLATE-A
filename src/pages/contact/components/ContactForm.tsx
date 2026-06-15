@@ -35,7 +35,7 @@ export const ContactForm = () => {
         }
 
         const formData = new FormData(form);
-        formData.append("websiteUrl", "www.arroofingandroughcasting.co.uk");
+        formData.append("websiteUrl", "cuttingedgeperth.co.uk");
 
         try {
           const response = await fetch("https://formspree.io/f/xqarbvgy", {
@@ -79,7 +79,7 @@ export const ContactForm = () => {
         </label>
         <input
           name="name"
-          placeholder="Dennis Barrett"
+          placeholder="Your name"
           type="text"
           required
           className="text-gray-900 text-base bg-white box-border caret-transparent block h-12 leading-[25.6px] align-middle w-full border-2 border-white mb-2.5 px-5 py-2.5 rounded-[20px] border-solid focus:outline-none focus:ring-2 focus:ring-white focus:border-white"
@@ -104,7 +104,7 @@ export const ContactForm = () => {
           </label>
           <input
             name="phone"
-            placeholder="07947 249 053"
+            placeholder="+44 7895 985606"
             type="tel"
             required
             className="text-gray-900 text-base bg-white box-border caret-transparent block h-12 leading-[25.6px] align-middle w-full border-2 border-white mb-2.5 px-5 py-2.5 rounded-[20px] border-solid focus:outline-none focus:ring-2 focus:ring-white focus:border-white"
@@ -127,52 +127,52 @@ export const ContactForm = () => {
               Select Service...
             </option>
             <option
-              value="Re-roof"
+              value="Fencing Installation"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              Re-roof
+              Fencing Installation
             </option>
             <option
-              value="Roof Repairs"
+              value="Fence Repairs"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              Roof Repairs
+              Fence Repairs
             </option>
             <option
-              value="Roughcasting"
+              value="Tree Care / Hedge Removal"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              Roughcasting
+              Tree Care / Hedge Removal
             </option>
             <option
-              value="Gutter Work"
+              value="Landscaping / Garden Makeover"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              Gutter Work
+              Landscaping / Garden Makeover
             </option>
             <option
-              value="PVC Work"
+              value="Roof Cleaning / De-Mossing"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              PVC Work
+              Roof Cleaning / De-Mossing
             </option>
             <option
-              value="Chimney Roughcast"
+              value="Garden Tidy-Up"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              Chimney Roughcast
+              Garden Tidy-Up
             </option>
             <option
-              value="Leadwork"
+              value="Gutter Clearing"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              Leadwork
+              Gutter Clearing
             </option>
             <option
-              value="Moss Removal"
+              value="Old Fence Removal / Disposal"
               className="font-normal items-center box-border caret-transparent gap-x-2 min-h-6 min-w-6 gap-y-2"
             >
-              Moss Removal
+              Old Fence Removal / Disposal
             </option>
             <option
               value="Other"
@@ -189,7 +189,7 @@ export const ContactForm = () => {
         </label>
         <textarea
           name="message"
-          placeholder="Tell us about your roofing or roughcasting needs..."
+          placeholder="Tell us about your fencing, tree care, landscaping, garden tidy-up or roof cleaning enquiry..."
           rows={6}
           required
           className="text-gray-900 text-base bg-white box-border caret-transparent block leading-[25.6px] align-middle w-full border-2 border-white mb-2.5 px-5 py-2.5 rounded-[20px] border-solid resize-vertical focus:outline-none focus:ring-2 focus:ring-white focus:border-white"

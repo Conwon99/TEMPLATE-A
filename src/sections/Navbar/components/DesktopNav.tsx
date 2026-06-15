@@ -1,4 +1,3 @@
-import { ServicesDropdown } from "@/sections/Navbar/components/ServicesDropdown";
 import { PhoneLink } from "@/components/PhoneLink";
 import { trackQuoteButton } from "@/utils/analytics";
 
@@ -64,33 +63,6 @@ export const DesktopNav = ({ isMobileMenuOpen = false, onCloseMobileMenu }: Desk
             className="text-white box-border caret-transparent flex justify-center items-center w-full text-center py-3 md:text-white hover:text-[#16a34a] text-lg md:text-sm lg:text-[15px] leading-6 md:leading-5 lg:leading-6 md:py-2 md:w-auto uppercase font-medium"
           >
             Home
-          </a>
-        </li>
-        <li className="box-border caret-transparent min-h-0 min-w-0 bg-[position:0px_0px] mx-0 w-full md:min-h-[auto] md:min-w-[auto] md:mx-0 md:w-auto md:flex md:items-center md:border-r md:border-white/20 md:pr-4 md:mr-4">
-          <a
-            href="/about"
-            onClick={() => {
-              if (onCloseMobileMenu) {
-                onCloseMobileMenu();
-              }
-            }}
-            className="text-white box-border caret-transparent flex justify-center items-center w-full text-center py-3 md:text-white hover:text-[#16a34a] text-lg md:text-sm lg:text-[15px] leading-6 md:leading-5 lg:leading-6 md:py-2 md:w-auto uppercase font-medium"
-          >
-            About
-          </a>
-        </li>
-        <ServicesDropdown onCloseMobileMenu={onCloseMobileMenu} />
-        <li className="box-border caret-transparent min-h-0 min-w-0 bg-[position:0px_0px] mx-0 w-full md:min-h-[auto] md:min-w-[auto] md:mx-0 md:w-auto md:flex md:items-center md:border-r md:border-white/20 md:pr-4 md:mr-4">
-          <a
-            href="/projects"
-            onClick={() => {
-              if (onCloseMobileMenu) {
-                onCloseMobileMenu();
-              }
-            }}
-            className="text-white box-border caret-transparent flex justify-center items-center w-full text-center py-3 md:text-white hover:text-[#16a34a] text-lg md:text-sm lg:text-[15px] leading-6 md:leading-5 lg:leading-6 md:py-2 md:w-auto uppercase font-medium"
-          >
-            Projects
           </a>
         </li>
         <li className="box-border caret-transparent min-h-0 min-w-0 bg-[position:0px_0px] mx-0 w-full md:min-h-[auto] md:min-w-[auto] md:mx-0 md:w-auto md:flex md:items-center">

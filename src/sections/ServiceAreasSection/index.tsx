@@ -4,20 +4,14 @@ import { ServiceAreaMap } from "@/sections/ServiceAreasSection/ServiceAreaMap";
 export const ServiceAreasSection = () => {
   const [isOpen, setIsOpen] = useState(true);
   const locations = [
-    "Glasgow",
-    "Paisley",
-    "Renfrew",
-    "East Kilbride",
-    "Newton Mearns",
-    "Irvine",
-    "Kilmarnock",
-    "Ayr",
-    "Troon",
-    "Prestwick",
-    "Kilwinning",
-    "Saltcoats",
-    "Hamilton",
-    "Bearsden",
+    "Perth",
+    "Dundee",
+    "Perthshire",
+    "Tayport",
+    "Monifieth",
+    "Monikie",
+    "Murthly",
+    "Surrounding areas",
   ];
 
   return (
@@ -31,8 +25,8 @@ export const ServiceAreasSection = () => {
             Areas We Cover
           </h2>
           <p className="text-[15px] text-neutral-700 leading-6 md:text-base max-w-[700px]">
-            Elite Electrical provides domestic and commercial electrical services across Ayrshire, Glasgow,
-            and surrounding areas. Get in touch to confirm coverage and book reliable electrical work for your property.
+            Cutting Edge provides fencing, tree care, landscaping, garden tidy-ups and roof cleaning across Perth, Dundee,
+            Perthshire and surrounding areas. Get in touch to confirm coverage and book a free quote.
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
